@@ -1,0 +1,132 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="PartyLink 3 • Epic Games" Width="750" Height="700" MinWidth="620" MinHeight="455" WindowStartupLocation="CenterScreen" Background="#101119" Foreground="#F6F6FE" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+<Window.Resources>
+ <SolidColorBrush x:Key="dim" Color="#A8AABE"/>
+ <Style TargetType="Button">
+   <Setter Property="Background" Value="#2B2C40"/><Setter Property="Foreground" Value="#F3F4FC"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="15,9"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="box" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Opacity" Value=".83"/><Setter TargetName="box" Property="BorderBrush" Value="#A699FF"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="White"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="box" Property="Opacity" Value=".6"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value=".46"/></Trigger>
+     </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#E3E4F3"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <StackPanel Orientation="Horizontal" Background="Transparent">
+     <Border x:Name="check" Width="19" Height="19" Background="#151621" BorderThickness="1" BorderBrush="#5E6075" CornerRadius="5">
+      <Path x:Name="tick" Visibility="Hidden" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#161127" StrokeThickness="2.1" Data="M 0 5 L 4 9 L 11 1"/>
+     </Border>
+     <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/>
+    </StackPanel>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="check" Property="Background" Value="#B8AAFF"/><Setter TargetName="tick" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="check" Property="BorderBrush" Value="#D1C9FF"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="check" Property="BorderBrush" Value="White"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="card" TargetType="Border"><Setter Property="CornerRadius" Value="17"/><Setter Property="Background" Value="#1B1C29"/><Setter Property="BorderBrush" Value="#303145"/><Setter Property="BorderThickness" Value="1"/></Style>
+ <Style TargetType="ScrollBar">
+  <Setter Property="Width" Value="12"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+   <Grid Background="Transparent" Margin="2,3">
+    <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+     <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb MinHeight="32" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb">
+      <Border x:Name="grip" CornerRadius="4" Background="#505169"/>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="grip" Property="Background" Value="#A398ED"/></Trigger></ControlTemplate.Triggers>
+     </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+     <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+    </Track>
+   </Grid>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBox">
+  <Setter Property="BorderThickness" Value="0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="White"/><Setter Property="CaretBrush" Value="White"/>
+ </Style>
+ <Style x:Key="field" TargetType="Border">
+  <Setter Property="Background" Value="#12131D"/><Setter Property="CornerRadius" Value="9"/>
+  <Setter Property="Padding" Value="10,5"/><Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#343549"/>
+  <Style.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#B8AAFF"/></Trigger></Style.Triggers>
+ </Style>
+</Window.Resources>
+<Grid Background="#101119"><Grid Margin="20,16,20,11">
+ <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <Grid Margin="0,0,0,15">
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+   <Border Width="34" Height="34" CornerRadius="10" Background="#B5A2FF">
+    <Path Stroke="#17132B" StrokeThickness="2.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 7,14 L 14,7 M 10,4 L 12,2 A 5,5 0 0 1 19,9 L 15,13 M 11,17 L 9,19 A 5,5 0 0 1 2,12 L 6,8"/>
+   </Border>
+   <TextBlock Text="PartyLink" FontSize="21" FontWeight="Bold" Margin="10,0,0,1" VerticalAlignment="Center"/>
+  </StackPanel>
+  <Border Background="#1B1C29" CornerRadius="11" HorizontalAlignment="Center" Padding="3">
+   <StackPanel Orientation="Horizontal">
+    <Button Name="Accounts" Content="Аккаунты" Padding="16,6"/>
+    <Button Name="Friends" Content="Друзья" Padding="16,6"/>
+   </StackPanel>
+  </Border>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+   <Button Name="About" Content="?" Padding="11,6" Margin="0,0,5,0" Background="Transparent" Foreground="#A7A9C0" ToolTip="Справка"/>
+   <Button Name="Manage" Content="＋ Добавить" Background="#BBADFF" Foreground="#19172D" Padding="12,7" ToolTip="Новый аккаунт или сохранение текущего входа"/>
+  </StackPanel>
+ </Grid>
+ <Border Grid.Row="1" Style="{StaticResource card}">
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Grid Margin="16,12,10,12">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
+     <TextBlock Text="Epic Games" FontSize="17" FontWeight="SemiBold"/>
+     <Border Background="#323148" Margin="9,0,0,0" CornerRadius="6" VerticalAlignment="Center"><TextBlock Name="Total" Text="0" Foreground="#C5B9FF" FontWeight="Bold" FontSize="12" Margin="8,3"/></Border>
+    </StackPanel>
+    <Border Grid.Column="1" Style="{StaticResource field}" MaxWidth="310" HorizontalAlignment="Stretch">
+     <DockPanel>
+      <Path Stroke="#AAAAAA" StrokeThickness="1.5" Data="M 11,6 A 5,5 0 1 0 1,6 A 5,5 0 1 0 11,6 M 10,10 L 15,15" VerticalAlignment="Center" Margin="0,0,7,0"/>
+      <Button Name="Clear" DockPanel.Dock="Right" Content="×" Padding="5,0" Background="Transparent" Visibility="Collapsed" ToolTip="Очистить поиск"/>
+      <Grid>
+       <TextBox Name="Search" FontSize="14" MaxLength="120" AutomationProperties.Name="Поиск аккаунтов"/>
+       <TextBlock Name="SearchHint" Text="Поиск аккаунта   ·   Ctrl+F" Foreground="#9294AC" VerticalAlignment="Center" Margin="3,0" IsHitTestVisible="False"/>
+      </Grid>
+     </DockPanel>
+    </Border>
+    <Button Name="Reload" Grid.Column="2" Content="↻" Background="Transparent" Foreground="#C4C5DA" Padding="10,3" FontSize="19" ToolTip="Обновить список (F5)" AutomationProperties.Name="Обновить список"/>
+   </Grid>
+   <Border Grid.Row="1" Name="SelectBar" Visibility="Collapsed" Background="#242536" Padding="17,8">
+    <DockPanel><Button Name="Reset" Content="Снять выбор" Background="Transparent" Foreground="#C1B5FF" Padding="4,2" DockPanel.Dock="Right" FontSize="13"/>
+     <TextBlock Name="Selected" Foreground="{StaticResource dim}" VerticalAlignment="Center" DockPanel.Dock="Right" Margin="5,0,15,0" FontSize="13"/>
+     <CheckBox Name="All" Content="Выбрать все" HorizontalAlignment="Left" VerticalAlignment="Center"/></DockPanel>
+   </Border>
+   <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#2C2E41" Padding="6,4,5,6">
+    <ScrollViewer Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly"><StackPanel Name="Rows"/></ScrollViewer>
+   </Border>
+   <TextBlock Name="Empty" Grid.Row="2" Text="Загрузка профилей…" Foreground="{StaticResource dim}" TextAlignment="Center" TextWrapping="Wrap" Margin="20" VerticalAlignment="Center"/>
+  </Grid>
+ </Border>
+ <Border Name="InviteBar" Grid.Row="2" Style="{StaticResource card}" Margin="0,10,0,0" Padding="12" Visibility="Collapsed">
+  <DockPanel>
+   <Button Name="Start" DockPanel.Dock="Right" Background="#B9AAFF" Foreground="#19172D" Padding="13,9" Content="Отправить"/>
+   <Button Name="Preview" DockPanel.Dock="Right" Content="Проверить" Margin="8,0" ToolTip="Поиск в Epic без отправки заявки"/>
+   <Border Style="{StaticResource field}">
+    <Grid><TextBox Name="Nick" FontSize="15" MaxLength="64" AutomationProperties.Name="Ник Epic Games"/>
+     <TextBlock Name="NickHint" Text="Ник друга в Epic Games" TextTrimming="CharacterEllipsis" Margin="3,0" VerticalAlignment="Center" Foreground="#9698AD" IsHitTestVisible="False"/>
+    </Grid>
+   </Border>
+  </DockPanel>
+ </Border>
+ <DockPanel Grid.Row="3" Margin="5,10,5,0" MinHeight="21">
+   <Button Name="Stop" Visibility="Collapsed" DockPanel.Dock="Right" Content="Стоп" Padding="13,4" Margin="8,0,0,0" Background="#F8AFBC" Foreground="#301625"/>
+   <TextBlock Name="Progress" DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#C6BBFF"/>
+   <Ellipse Name="Light" Width="7" Height="7" Fill="#78DDC4" VerticalAlignment="Center" Margin="0,0,9,0"/>
+   <TextBlock Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" Text="Загрузка профилей…" FontSize="13" Foreground="#BCBED2"/>
+ </DockPanel>
+</Grid></Grid>
+</Window>
+
